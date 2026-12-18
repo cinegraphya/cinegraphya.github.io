@@ -266,6 +266,12 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .yt-card{background:var(--bg3);border:1px solid var(--border);overflow:hidden}
 .yt-wrap{position:relative;width:100%;padding-top:56.25%;background:#000}
 .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.yt-lite{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;margin:0;background:#000;cursor:pointer;display:block}
+.yt-lite img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9;transition:opacity .2s}
+.yt-lite:hover img{opacity:1}
+.yt-play{position:absolute;top:50%;left:50%;width:68px;height:48px;transform:translate(-50%,-50%);background:rgba(15,12,9,.82);border-radius:12px}
+.yt-play::after{content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);border-style:solid;border-width:11px 0 11px 19px;border-color:transparent transparent transparent #F9F6F2}
+.yt-lite:hover .yt-play{background:#C49E4E}
 .yt-label{padding:10px 14px;font-size:var(--fs-xs);
   font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 
@@ -839,19 +845,19 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
   <p class="sec-body reveal">Produções realizadas em Belo Horizonte e em todo o Brasil.</p>
   <div class="yt-grid">
     <article class="yt-card reveal">
-      <div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/gs5U_XQvW8k?rel=0&modestbranding=1" title="Inauguração Estação Novo Eldorado — Metrô BH" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <div class="yt-wrap"><button type="button" class="yt-lite" data-id="gs5U_XQvW8k" data-title="Inauguração Estação Novo Eldorado — Metrô BH" aria-label="Assistir: Inauguração Estação Novo Eldorado — Metrô BH"><img src="https://i.ytimg.com/vi/gs5U_XQvW8k/hqdefault.jpg" alt="Inauguração Estação Novo Eldorado — Metrô BH" loading="lazy" decoding="async" width="480" height="360"><span class="yt-play" aria-hidden="true"></span></button></div>
       <p class="yt-label">Inauguração · Metrô BH</p>
     </article>
     <article class="yt-card reveal d1">
-      <div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/CGjc4Xv58QU?rel=0&modestbranding=1" title="Jornada do Paciente — Santa Casa de Ouro Preto" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <div class="yt-wrap"><button type="button" class="yt-lite" data-id="CGjc4Xv58QU" data-title="Jornada do Paciente — Santa Casa de Ouro Preto" aria-label="Assistir: Jornada do Paciente — Santa Casa de Ouro Preto"><img src="https://i.ytimg.com/vi/CGjc4Xv58QU/hqdefault.jpg" alt="Jornada do Paciente — Santa Casa de Ouro Preto" loading="lazy" decoding="async" width="480" height="360"><span class="yt-play" aria-hidden="true"></span></button></div>
       <p class="yt-label">Institucional · Santa Casa de Ouro Preto</p>
     </article>
     <article class="yt-card reveal">
-      <div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/btJ3dS1GKaM?rel=0&modestbranding=1" title="RoadShow Globo 2024" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <div class="yt-wrap"><button type="button" class="yt-lite" data-id="btJ3dS1GKaM" data-title="RoadShow Globo 2024" aria-label="Assistir: RoadShow Globo 2024"><img src="https://i.ytimg.com/vi/btJ3dS1GKaM/hqdefault.jpg" alt="RoadShow Globo 2024" loading="lazy" decoding="async" width="480" height="360"><span class="yt-play" aria-hidden="true"></span></button></div>
       <p class="yt-label">RoadShow · Globo 2024</p>
     </article>
     <article class="yt-card reveal d1">
-      <div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/Vngb-6sg4nE?rel=0&modestbranding=1" title="Evento P3C BH" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <div class="yt-wrap"><button type="button" class="yt-lite" data-id="Vngb-6sg4nE" data-title="Evento P3C BH" aria-label="Assistir: Evento P3C BH"><img src="https://i.ytimg.com/vi/Vngb-6sg4nE/hqdefault.jpg" alt="Evento P3C BH" loading="lazy" decoding="async" width="480" height="360"><span class="yt-play" aria-hidden="true"></span></button></div>
       <p class="yt-label">Evento · Plataforma P3C BH</p>
     </article>
   </div>
@@ -1061,5 +1067,8 @@ window.addEventListener('resize',sendH);
 new MutationObserver(sendH).observe(document.body,{childList:true,subtree:true,attributes:true});
 </script>
 
+<script>
+document.querySelectorAll('.yt-lite').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?rel=0&modestbranding=1&autoplay=1';f.title=b.dataset.title;f.allow='accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture';f.allowFullscreen=true;b.replaceWith(f);});});
+</script>
 </body>
 </html>
