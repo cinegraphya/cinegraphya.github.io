@@ -120,6 +120,7 @@
   "thumbnailUrl": "https://www.cinegraphya.com.br/img/og-cesar-thierry.jpg",
   "uploadDate": "2026-12-25T13:15:00-03:00",
   "duration": "PT20S",
+  "contentUrl": "https://www.cinegraphya.com.br/video/apresentacao-cesar-thierry.mp4",
   "embedUrl": "https://www.youtube.com/embed/X-T7sKhtf-M",
   "url": "https://www.youtube.com/watch?v=X-T7sKhtf-M",
   "inLanguage": "pt-BR",
@@ -171,32 +172,16 @@ a{color:inherit;text-decoration:none;}
 .narrow{max-width:768px;}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 
-/* palco */
-.topo{padding:84px 24px 0;}
-.palco{position:relative;max-width:1232px;margin:0 auto;aspect-ratio:16/9;max-height:calc(100vh - 116px);min-height:480px;width:100%;background:#000;color:var(--creme);overflow:hidden;border-radius:4px;}
-.cena{position:absolute;inset:0;clip-path:polygon(50% -60%,128% -28%,160% 50%,128% 128%,50% 160%,-28% 128%,-60% 50%,-28% -28%);}
-.cena img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:50% 22%;}
-.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 38%,rgba(0,0,0,.86) 46%,rgba(0,0,0,.4) 58%,rgba(0,0,0,0) 72%);}
-.visor{position:absolute;inset:28px;z-index:2;pointer-events:none;--c:rgba(249,246,242,.42);
-  background:linear-gradient(var(--c),var(--c)) 0 0/30px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 30px,linear-gradient(var(--c),var(--c)) 100% 0/30px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 30px,linear-gradient(var(--c),var(--c)) 0 100%/30px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 30px,linear-gradient(var(--c),var(--c)) 100% 100%/30px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 30px;background-repeat:no-repeat;}
-.fala{position:absolute;z-index:3;left:clamp(56px,6vw,80px);top:50%;transform:translateY(-50%);max-width:56%;}
-.fala .kicker{color:var(--cobre);}
-.nome{font-family:var(--disp);font-weight:300;font-size:clamp(40px,5.6vw,74px);letter-spacing:-.035em;line-height:1.02;white-space:nowrap;}
-.nome b{font-weight:800;}
-.digita{font-family:var(--disp);font-weight:300;font-size:clamp(17px,1.9vw,25px);letter-spacing:-.02em;line-height:1.4;margin-top:16px;color:#E6DDD0;min-height:1.4em;white-space:nowrap;}
-.digita b{font-weight:800;}
-.digita i{display:inline-block;width:2px;height:1.1em;margin-left:4px;background:var(--cobre);vertical-align:-.18em;animation:pisca 1s steps(1) infinite;}
-@keyframes pisca{50%{opacity:0}}
-.funda{font-size:14px;color:#BDB1A3;margin-top:8px;}
-.play{display:inline-flex;align-items:center;gap:16px;margin-top:34px;font-weight:600;font-size:15px;color:var(--creme);}
-.play .lente{width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 34% 28%,#4a3a30,#15100c 62%);box-shadow:0 0 0 2px var(--cobre),0 0 0 8px #17120e,0 0 0 9px rgba(249,246,242,.22);transition:transform .25s cubic-bezier(.2,.8,.2,1);margin:9px;}
-.play:hover .lente{transform:scale(1.07);}
-.play small{display:block;font-weight:400;font-size:13px;color:#BDB1A3;}
-.palco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .3s;}
-.palco.toca .cena{transition:clip-path .42s cubic-bezier(.6,0,.8,.4);clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%);}
-.palco.toca .fala,.palco.toca .visor{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;}
-.palco.toca iframe{opacity:1;transition-delay:.4s;}
-.palco.toca{max-height:none;min-height:0;max-width:min(1232px,calc((100vh - 116px)*16/9));}
+/* vídeo de abertura: de lateral a lateral, sem moldura nem player */
+.abertura{position:relative;margin-top:60px;width:100%;aspect-ratio:1920/1000;background:var(--noite);overflow:hidden;}
+.abertura video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;}
+.som{position:absolute;right:20px;bottom:20px;width:44px;height:44px;border:0;background:radial-gradient(circle,rgba(15,12,9,.42) 0 17px,transparent 17.5px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.7;transition:opacity .2s;}
+.som:hover,.som:focus-visible{opacity:1;}
+.som svg{width:16px;height:16px;}
+.som .on,.som[aria-pressed=true] .off{display:none;}
+.som[aria-pressed=true] .on{display:block;}
+.titulo{font-family:var(--disp);font-weight:300;font-size:clamp(34px,5vw,62px);letter-spacing:-.035em;line-height:1.08;color:var(--white);margin-bottom:52px;text-wrap:balance;}
+.titulo b{font-weight:800;}
 
 /* bio */
 .bio-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:72px;align-items:start;}
@@ -265,17 +250,9 @@ a{color:inherit;text-decoration:none;}
 .fim .zap:hover{background:#fff;}
 
 @media(max-width:640px){
-  .topo{padding:60px 0 0;}
-  .palco{aspect-ratio:auto;height:min(680px,calc(100svh - 60px));min-height:560px;max-height:none;border-radius:0;}
-  .palco.toca{max-width:none;aspect-ratio:16/9;height:auto;min-height:0;}
-  .cena img{width:100%;height:68%;object-position:50% 12%;}
-  .cena::after{background:linear-gradient(180deg,rgba(0,0,0,0) 34%,rgba(0,0,0,.72) 55%,#000 68%);}
-  .visor{inset:16px;}
-  .fala{left:32px;right:32px;top:auto;bottom:40px;transform:none;max-width:none;}
-  .nome{font-size:clamp(36px,11.4vw,56px);}
-  .digita{font-size:clamp(16px,4.9vw,22px);margin-top:10px;}
-  .play{margin-top:20px;}
-  .play .lente{width:54px;height:54px;}
+  .abertura{aspect-ratio:16/9;}
+  .som{right:10px;bottom:10px;}
+  .titulo{margin-bottom:36px;}
 }
 @media(max-width:860px){
   .sec{padding:64px 0;}
@@ -292,7 +269,7 @@ a{color:inherit;text-decoration:none;}
   .numeros div+div{border-top:1px solid var(--border);}
   .fim{padding:96px 24px;}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.digita i{animation:none}.palco *,.play .lente{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* ── FOOTER ──────────────────────────────────────────────────────────── */
 .footer{background:var(--bg2);border-top:1px solid var(--border);padding:24px 0;text-align:center;font-size:12px;color:var(--muted);}
@@ -322,27 +299,22 @@ a{color:inherit;text-decoration:none;}
 
 <main>
 
-<!-- ── ABERTURA: cena final do vídeo, que toca no próprio quadro ─────────── -->
-<section class="topo">
-  <div class="palco" id="palco">
-    <div class="cena"><img src="/img/cesar-thierry-videomaker-bh.webp" width="1100" height="1141" alt="Retrato em preto e branco de César Thierry, videomaker em Belo Horizonte" fetchpriority="high"></div>
-    <div class="visor" aria-hidden="true"></div>
-    <div class="fala">
-      <span class="kicker">Videomaker em BH · Desde 2010</span>
-      <h1 class="nome">César <b>Thierry</b></h1>
-      <p class="digita" aria-label="Videomaker e editor de vídeos"><span aria-hidden="true"><span id="base">Videomaker </span><b id="tipo">Criativo</b><i></i></span></p>
-      <p class="funda">Produtor audiovisual e fundador da Cinegraphya</p>
-      <a class="play" id="play" href="https://www.youtube.com/watch?v=X-T7sKhtf-M" target="_blank" rel="noopener">
-        <span class="lente" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F9F6F2"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
-        <span>Assistir à apresentação<small>20 segundos, com som</small></span>
-      </a>
-    </div>
-  </div>
-</section>
+<!-- ── ABERTURA: vídeo integrado, toca sozinho e para na cena final ───────── -->
+<div class="abertura">
+  <video id="abertura" autoplay muted playsinline preload="auto" width="1920" height="1080" aria-label="Apresentação de César Thierry, videomaker criativo, corporativo e de eventos, e editor de vídeos">
+    <source src="/video/apresentacao-cesar-thierry-m.mp4" type="video/mp4" media="(max-width:640px)">
+    <source src="/video/apresentacao-cesar-thierry.mp4" type="video/mp4">
+  </video>
+  <button class="som" id="som" type="button" aria-pressed="false" aria-label="Som do vídeo">
+    <svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>
+    <svg class="on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+</div>
 
 <!-- ── BIO ───────────────────────────────────────────────────────────────── -->
 <section class="sec">
   <div class="w">
+    <h1 class="titulo">César Thierry, <b>videomaker em BH</b> desde 2010</h1>
     <div class="bio-grid">
       <div class="bio">
           <p>
@@ -463,32 +435,16 @@ a{color:inherit;text-decoration:none;}
 <script>
 (function(){
   var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // vídeo no próprio quadro (só carrega o YouTube depois do clique)
-  var palco=document.getElementById('palco');
-  document.getElementById('play').addEventListener('click',function(e){
-    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-    e.preventDefault();
-    var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/X-T7sKhtf-M?autoplay=1&rel=0&playsinline=1';
-    f.title='César Thierry | Videomaker e Editor de Vídeos';
-    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.referrerPolicy='strict-origin-when-cross-origin';
-    f.allowFullscreen=true;
-    palco.appendChild(f);palco.offsetWidth;palco.classList.add('toca');f.focus();
+  // abertura: sem movimento (ou se o navegador bloquear), mostra a cena final
+  var v=document.getElementById('abertura'),som=document.getElementById('som');
+  function parado(){v.autoplay=false;v.pause();v.poster='/img/apresentacao-final.jpg';v.load();}
+  if(calmo)parado();else{var p=v.play();if(p)p.catch(function(e){if(e.name==='NotAllowedError')parado()});}
+  // ligar o som recomeça o vídeo; o navegador só permite som após um toque
+  som.addEventListener('click',function(){
+    var ligar=v.muted;v.muted=!ligar;som.setAttribute('aria-pressed',ligar);
+    if(ligar){v.currentTime=0;v.play();}
   });
   if(calmo)return;
-  // funções digitadas, como no vídeo
-  var L=[['Videomaker ','Criativo'],['Videomaker ','Corporativo'],['Videomaker ','de Eventos'],['Editor ','de Vídeos']];
-  var base=document.getElementById('base'),tipo=document.getElementById('tipo'),k=0,n=L[0][1].length,ida=false;
-  function passo(){
-    if(palco.classList.contains('toca'))return;
-    var espera;
-    if(ida){n++;espera=55;if(n>=L[k][1].length){ida=false;espera=2200}}
-    else{n--;espera=28;if(n<=0){n=0;k=(k+1)%L.length;ida=true;base.textContent=L[k][0];espera=160}}
-    tipo.textContent=L[k][1].slice(0,n);
-    setTimeout(passo,espera);
-  }
-  setTimeout(passo,2200);
   // agulha da timeline acompanha a rolagem
   var trilho=document.getElementById('trilho'),agulha=document.getElementById('agulha'),marcado=false;
   function move(){marcado=false;var r=trilho.getBoundingClientRect();
